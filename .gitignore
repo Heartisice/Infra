@@ -1,0 +1,21 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments & IDE
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Model weights, caches, and outputs
+hf_cache/
+checkpoints/
+outputs/
+data/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors

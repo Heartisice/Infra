@@ -1,0 +1,31 @@
+# Foundational LLM Infra Config (Colab T4 / L4 / A100 & Small CausalLM)
+
+model:
+  model_name_or_path: "Qwen/Qwen2.5-0.5B-Instruct"
+  dtype: "fp16"                   # Universal across Colab T4, L4, and A100 (uses fp32 on CPU)
+  cache_dir: "hf_cache"
+
+output:
+  output_dir: "outputs"
+
+kv_cache:
+  prompt_text: "Explain in simple terms why caching Key and Value tensors accelerates Transformer decoding:"
+  gen_lengths: [16, 32, 64]
+
+flash_attention:
+  batch_size: 2
+  num_heads: 8
+  head_dim: 64
+  seq_lengths: [256, 512, 1024]
+  block_q: 64                     # Query SRAM tile size B_r
+  block_kv: 64                    # Key/Value SRAM tile size B_c
+  causal: true
+
+vllm_basics:
+  block_size: 4                   # Tokens per physical KV block in Mini-PagedAttention
+  num_physical_blocks: 32
+  num_heads: 4
+  head_dim: 32
+  max_active_slots: 3             # Concurrent batch slots for Static vs Continuous Batching
+  request_target_lengths: [10, 14, 44, 12, 16, 40]
+  gpu_memory_utilization: 0.45
